@@ -126,22 +126,6 @@ if __name__ == "__main__":
     print(f"Gain (4-season vs fixed): {gain_4v1:.2f}%")
     print(f"Extra gain (4-season vs 2-season): {gain_4v2:.2f}%")
     
-    # Annotate each bar with exact peak sun-hours and gain over fixed tilt
-    for bar, val, gain in zip(bars, energies, gains):
-        label_text = f"{val:.2f} h\n(baseline)" if gain == 0.0 else f"{val:.2f} h\n( {gain:.2f}%)"
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            val + (y_max - y_min) * 0.015,
-            label_text,
-            ha="center",
-            va="bottom",
-            fontsize=9,
-            fontweight="bold",
-        )
-    
-    plt.tight_layout()
-    plt.savefig("dubai_tilt_schedules.png", dpi=300, bbox_inches="tight")
-    print("\nSaved figure to dubai_tilt_schedules.png")
 
     for beta in range(0, 61):
         e_year = annual_energy(tilt_deg=beta)
